@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>POV</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  color: white;
+  font-family: monospace;
+}
+
+/* فيديو الخلفية */
+video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+/* النص */
+#box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  font-size: 22px;
+  z-index: 3;
+}
+
+/* Sticker */
+.sticker {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 150px;
+  opacity: 0.3;
+  z-index: 2;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+/* المؤشر */
+.cursor {
+  display: inline-block;
+  width: 10px;
+  background: white;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* رسالة صغيرة */
+#hint {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  opacity: 0.6;
+  z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- فيديو الخلفية -->
+<video autoplay muted loop>
+  <source src="bg.mp4" type="video/mp4">
+</video>
+
+<!-- Sticker -->
+<img src="sticker.png" class="sticker">
+
+<!-- النص -->
+<div id="box">
+  <span id="text"></span><span class="cursor"></span>
+</div>
+
+<!-- الموسيقى -->
+<audio id="music" src="music.mp3" loop></audio>
+
+<!-- تنبيه -->
+<div id="hint">Click anywhere to start music</div>
+
+<script>
+/* النص */
+const lines = [
+  "POV: i still love you even tho you could not stand me.",
+  "",
+  "yeah maybe i am angry and make fights with you but thats how i try to tell you that im not okey",
+  "",
+  "if i picked a fight with you with no reason that means im trying to tell you to help me",
+  "",
+  "i thought you will understand but i was wrong , i never talk about my problems you know why?",
+  "",
+  "because i want you to be just happy sabrine , maybe i was wrong when i thought that you will understand me but the days we spent together were the best days of my life"
+];
+
+let line = 0;
+let char = 0;
+const speed = 60;
+const text = document.getElementById("text");
+
+/* كتابة النص */
+function typeText() {
+  if (line < lines.length) {
+    if (char < lines[line].length) {
+      text.innerHTML += lines[line][char];
+      char++;
+      setTimeout(typeText, speed);
+    } else {
+      text.innerHTML += "<br>";
+      char = 0;
+      line++;
+      setTimeout(typeText, 700);
+    }
+  }
+}
+typeText();
+
+/* تشغيل الموسيقى عند أول نقرة */
+document.addEventListener("click", function () {
+  const music = document.getElementById("music");
+  music.volume = 0.2;
+  music.play();
+
+  document.getElementById("hint").style.display = "none";
+}, { once: true });
+</script>
+
+</body>
+</html>
